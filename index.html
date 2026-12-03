@@ -60,42 +60,19 @@
 
 /* Animation styles */
 #typing-animation {
-  position: relative;
+  display: inline-block;
+  min-height: 1.3em;
   font-size: 30px;
   font-weight: bold;
   color: rgb(255, 255, 255);
-  overflow: hidden;
   white-space: nowrap;
-  animation: typing 3s steps(20, end) infinite;
+  border-right: 3px solid #ffbd39;
+  padding-right: 4px;
+  animation: blink-caret 0.8s step-end infinite;
 }
 
-#typing-animation:before {
-  content: "";
-  /* position: absolute; */
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 100%;
-  background-color: #ccc;
-  animation: typing-cursor 0.5s ease-in-out infinite;
-}
-
-@keyframes typing {
-  from {
-    width: 0;
-  }
-  to {
-    width: 100%;
-  }
-}
-
-@keyframes typing-cursor {
-  from {
-    width: 5px;
-  }
-  to {
-    width: 0;
-  }
+@keyframes blink-caret {
+  50% { border-color: transparent; }
 }
 
 
@@ -162,37 +139,23 @@
 						<span id="typing-animation"></span>
 
 						<script>
-
-						(function(){
-						var typingAnimationElement = document.getElementById('typing-animation');
-
-						// Create an array of typing text
-						const typingTexts = [
-						'Student  ',
-						'Researcher  ',
-						'Learner  ',
-						];
-
-						// Create a function to display the typing animation for a given text
-						function playTypingAnimation(text) {
-						// Loop through each character and add it to the element
-						for (let i = 0; i < text.length; i++) {
-							setTimeout(() => {
-							typingAnimationElement.textContent += text[i];
-							}, i * 200); // Increase the delay to slow down the typing animation
-						}
-
-						// Once the animation is complete, reset the text and start over
-						setTimeout(() => {
-							typingAnimationElement.textContent = '';
-							playTypingAnimation(typingTexts[(typingTexts.indexOf(text) + 1) % typingTexts.length]);
-						}, text.length * 200);
-						}
-
-						// Start the typing animation loop
-						playTypingAnimation(typingTexts[0]);
+						(function () {
+						  var el = document.getElementById('typing-animation');
+						  if (!el || el.dataset.running) return;
+						  el.dataset.running = '1';
+						  var words = ['Student', 'Researcher', 'Learner'];
+						  var w = 0, c = 0, deleting = false;
+						  function tick() {
+						    var word = words[w];
+						    c += deleting ? -1 : 1;
+						    el.textContent = word.substring(0, c);
+						    var delay = deleting ? 70 : 140;
+						    if (!deleting && c === word.length) { deleting = true; delay = 1200; }
+						    else if (deleting && c === 0) { deleting = false; w = (w + 1) % words.length; delay = 300; }
+						    setTimeout(tick, delay);
+						  }
+						  tick();
 						})();
-
 						</script>
 
 						<br>
