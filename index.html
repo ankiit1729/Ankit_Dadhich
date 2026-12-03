@@ -163,8 +163,8 @@
 
 						<script>
 
-						// Initialize the typing animation
-						const typingAnimationElement = document.getElementById('typing-animation');
+						(function(){
+						var typingAnimationElement = document.getElementById('typing-animation');
 
 						// Create an array of typing text
 						const typingTexts = [
@@ -191,6 +191,7 @@
 
 						// Start the typing animation loop
 						playTypingAnimation(typingTexts[0]);
+						})();
 
 						</script>
 
@@ -557,6 +558,7 @@
   <script src="js/jquery.animateNumber.min.js"></script>
   <script src="js/scrollax.min.js"></script>
   
+  <script src="js/main.js"></script>
     <script src="js/bh-merger.js"></script>
     
   </body>
