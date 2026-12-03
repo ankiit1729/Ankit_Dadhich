@@ -25,7 +25,13 @@
 
 
 <style>
-
+/* Hide the loading spinner automatically after 2.5 seconds */
+#ftco-loader {
+  animation: hideLoader 0.4s ease 2.5s forwards;
+}
+@keyframes hideLoader {
+  to { opacity: 0; visibility: hidden; }
+}
 /*======================================
 //--//-->   ABOUT
 ======================================*/
@@ -111,7 +117,15 @@
 
 
 </style>
-
+<script>
+  // Hide the loading spinner even if a script is slow
+  function hideLoader() {
+    var l = document.getElementById('ftco-loader');
+    if (l) l.classList.remove('show');
+  }
+  window.addEventListener('load', hideLoader);
+  setTimeout(hideLoader, 4000);
+</script>
 
   </head>
   <body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
